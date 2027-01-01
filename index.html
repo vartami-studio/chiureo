@@ -156,10 +156,10 @@ nav a.on{background:#4a3424;color:#fff8e6}
   if(/^#en/.test(h))l="en";else if(h==="#ko")l="ko";
   else if(saved)l=saved;else l=/^ko/i.test(navigator.language||"ko")?"ko":"en";
   set(l,false);
-  /* #privacy, #support 는 지금 보이는 언어의 같은 곳으로 이동 */
-  var id=h.slice(1);if(l==="en"&&(id==="privacy"||id==="support"))id="en-"+id;if(l==="ko"&&/^en-/.test(id))id=id.slice(3);
-  if(id&&id!=="en"&&id!=="ko"){var t=document.getElementById(id);if(t)setTimeout(function(){t.scrollIntoView()},0)}
-  document.querySelectorAll("a.sw").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var n=a.getAttribute("data-l");set(n,true);history.replaceState(null,"",n==="en"?"#en":"#ko");scrollTo(0,0)})});
+  /* 처음 열 때는 항상 맨 위(제목)부터 보여요 */
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  var top=function(){scrollTo(0,0)};top();addEventListener("load",function(){setTimeout(top,0)});
+  document.querySelectorAll("a.sw").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var n=a.getAttribute("data-l");set(n,true);history.replaceState(null,"",n==="en"?"#en":"#ko");scrollTo(0,0);requestAnimationFrame(function(){scrollTo(0,0)})})});
 })();
 </script>
 </body>
